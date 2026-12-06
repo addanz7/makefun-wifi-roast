@@ -21,6 +21,9 @@ def load_roast(path=ROAST_PATH):
         raise ValueError("empty roast; the Wi-Fi wins by default")
     if len(burn) > HARD_LIMIT:
         raise ValueError(f"{len(burn)} chars exceeds the {HARD_LIMIT} limit")
+    topic = burn.lower()
+    if "wi-fi" not in topic and "wifi" not in topic and "router" not in topic:
+        raise ValueError("the roast has to name its target: the Wi-Fi")
     return burn
 
 
